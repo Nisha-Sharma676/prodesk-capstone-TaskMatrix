@@ -142,7 +142,7 @@ The application will support:
 - Tablet screens with adaptive navigation.
 - Mobile screens with collapsible navigation and vertically organized task cards.
 
-**Figma Design Link:** To be added after completing the wireframes.
+**Figma Design Link:** [TaskMatrix UI/UX Design](https://www.figma.com/design/QzxMrfIzjfleo0sj6ejeDF/TaskMatrix-%E2%80%93-UI-UX-Design)
 
 ## 8. Frontend State Management Architecture
 
