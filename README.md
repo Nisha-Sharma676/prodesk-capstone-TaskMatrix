@@ -161,7 +161,9 @@ The planned Redux store structure includes:
 
 Supabase will be used for authentication and persistent data storage.
 
-**State Tree Diagram:** To be added after architecture design.
+## Redux State Architecture
+
+![TaskMatrix Redux State Tree](architecture/state-tree.svg)
 
 ## 9. Planned API Endpoints
 
