@@ -4,11 +4,11 @@
 
 ## 1. Project Overview
 
-TaskMatrix is a modern and responsive Agile Project Management Platform designed to help software development teams organize projects, manage tasks, assign responsibilities, and track project progress efficiently.
+TaskMatrix is a modern Agile Project Management Platform designed to help software development teams organize projects, manage tasks, assign responsibilities, and track progress.
 
-The platform provides a centralized workspace where project managers and team members can collaborate, monitor deadlines, and manage their daily workflow through an interactive Kanban board.
+The project is being developed as part of the Prodesk Engineering Residency Capstone.
 
-The main objective is to simplify project management and improve team productivity through a clean, intuitive, and user-friendly interface.
+The initial MVP focuses on user authentication, a protected dashboard, and global user state management. Additional project and task management features are planned for upcoming sprints.
 
 ## 2. Project Information
 
@@ -18,219 +18,243 @@ The main objective is to simplify project management and improve team productivi
 | Project Type | Agile Project Management Platform |
 | Designated Track | Frontend Specialist |
 | Development Type | Individual Project |
-| Development Duration | 5 Weeks |
 | Target Users | Project Managers, Developers and Teams |
-| Current Phase | Planning and Architecture |
+| Current Phase | Sprint 14 – MVP Development |
 
 ## 3. Technology Stack
 
-The following technologies are planned for the development of TaskMatrix.
-
 | Technology | Purpose |
 |---|---|
-| HTML5 | Webpage structure |
-| CSS3 | Styling and layouts |
+| HTML5 | Page structure |
+| CSS3 | Styling |
 | JavaScript | Application logic |
 | React.js | Component-based UI |
-| Next.js | Frontend framework |
+| Next.js 16 | Frontend framework |
 | Tailwind CSS | Responsive styling |
-| Shadcn UI | Reusable UI components |
 | Redux Toolkit | Global state management |
-| dnd-kit | Drag-and-drop functionality |
-| Supabase | Authentication and data persistence |
-| Recharts | Dashboard analytics |
+| React Redux | Connecting React with Redux |
+| Supabase | User authentication |
+| @supabase/ssr | Server-side authentication |
 | Git & GitHub | Version control |
-| Vercel | Application deployment |
+| Vercel | Planned deployment |
 
-## 4. Core Features
+## 4. Implemented Features – Sprint 14
 
-### P0 – Essential Features (MVP)
+### Authentication
+- User registration using Supabase Auth.
+- Email verification support.
+- User login using email and password.
+- Logout functionality.
+- Protected dashboard for authenticated users.
+- Unauthenticated users are redirected to the login page.
 
-1. **User Authentication**
-   - User login and registration.
-   - Logout functionality.
-   - Protected application pages.
+### Dashboard
+- Personalized welcome message.
+- User account details.
+- Dashboard summary cards for projects and tasks.
+- Responsive layout using Tailwind CSS.
 
-2. **Project Management**
-   - Create new projects.
-   - View project details.
-   - Edit and delete projects.
-   - Track project status.
+### Redux State Management
+- Redux Toolkit store configuration.
+- User authentication state management.
+- User information synchronization.
+- Stores user name, email and UID.
 
-3. **Task Management**
-   - Create, update and delete tasks.
-   - Assign tasks to team members.
-   - Set task priorities.
-   - Add deadlines and descriptions.
+## 5. Planned Features
 
-4. **Kanban Board**
-   - To Do, In Progress and Done columns.
-   - Drag-and-drop task movement.
-   - Visual task progress tracking.
+The following features are part of the broader TaskMatrix roadmap and are not yet implemented.
 
-### P1 – Important Features
+### Project Management
+- Create, view, update and delete projects.
+- Track project status.
 
-5. **Dashboard Analytics**
-   - Total projects and tasks.
-   - Completed and pending tasks.
-   - Project progress overview.
-   - Upcoming deadlines.
+### Task Management
+- Create and update tasks.
+- Assign tasks to team members.
+- Set task priorities and deadlines.
 
-6. **Team Management**
-   - Display team members.
-   - Assign members to projects.
-   - Role-based interface permissions.
+### Kanban Board
+- To Do, In Progress and Done columns.
+- Drag-and-drop task movement.
 
-7. **Activity Feed**
-   - Display recent activities.
-   - Track task updates.
-   - Show project-related changes.
+### Additional Features
+- Dashboard analytics.
+- Team management.
+- Search and filters.
+- Activity feed.
+- Notifications.
 
-8. **Search and Filters**
-   - Search tasks by title.
-   - Filter tasks by status and priority.
-   - Sort tasks by deadlines.
-
-### P2 – Advanced Features
-
-9. **Notifications**
-   - Upcoming deadline reminders.
-   - Task assignment notifications.
-
-10. **User Interface Enhancements**
-    - Dark and light themes.
-    - Responsive mobile interface.
-    - Loading and error states.
-
-## 5. User Roles
+## 6. User Roles
 
 | Role | Responsibilities |
 |---|---|
 | Admin | Manage users, projects and permissions |
-| Project Manager | Create projects, assign tasks and monitor progress |
-| Team Member | View assigned tasks and update task status |
-
-## 6. Application Modules
-
-The application will contain the following modules:
-
-- Authentication Module
-- Dashboard Module
-- Project Management Module
-- Task Management Module
-- Kanban Board Module
-- Team Management Module
-- Activity Feed Module
-- User Profile and Settings Module
+| Project Manager | Create projects and assign tasks |
+| Team Member | View assigned tasks and update status |
 
 ## 7. UI/UX Design
 
-TaskMatrix will follow a modern SaaS dashboard design with a clean layout, consistent typography, intuitive navigation and reusable components.
+TaskMatrix follows a modern SaaS dashboard design approach with a clean layout, consistent typography, intuitive navigation and responsive components.
 
 ### Planned Screens
+1. Login Page
+2. Registration Page
+3. Main Dashboard
+4. Kanban Board
+5. Task Details Page
 
-1. Login and Registration Page
-2. Main Dashboard
-3. Kanban Board
-4. Task Details Page
+**Figma Design:** [TaskMatrix UI/UX Design](https://www.figma.com/design/QzxMrfIzjfleo0sj6ejeDF/TaskMatrix-%E2%80%93-UI-UX-Design)
 
-### Responsive Design
+## 8. Redux State Management Architecture
 
-The application will support:
+Redux Toolkit manages the global application state.
 
-- Desktop screens with a complete dashboard layout.
-- Tablet screens with adaptive navigation.
-- Mobile screens with collapsible navigation and vertically organized task cards.
+Current Redux store:
 
-**Figma Design Link:** [TaskMatrix UI/UX Design](https://www.figma.com/design/QzxMrfIzjfleo0sj6ejeDF/TaskMatrix-%E2%80%93-UI-UX-Design)
-
-## 8. Frontend State Management Architecture
-
-Redux Toolkit will be used to manage the global application state.
-
-The planned Redux store structure includes:
-
-| Redux Slice | Responsibility |
+| Slice | Responsibility |
 |---|---|
-| authSlice | User authentication and profile |
-| projectSlice | Project information and operations |
-| taskSlice | Task details, priority and status |
-| teamSlice | Team members and roles |
-| activitySlice | Recent activities |
-| uiSlice | Theme, sidebar and UI preferences |
+| userSlice | User information and login status |
 
-Supabase will be used for authentication and persistent data storage.
+Future planned slices:
 
-## Redux State Architecture
+- projectSlice
+- taskSlice
+- teamSlice
+- activitySlice
+- uiSlice
+
+Supabase handles authentication, while Redux stores the user information required by the frontend.
+
+### Redux State Architecture
 
 ![TaskMatrix Redux State Tree](architecture/state-tree.svg)
 
-## 9. Planned API Endpoints
-
-The following REST-style endpoints represent the planned frontend API interface.
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | /api/auth/login | User login |
-| POST | /api/auth/register | User registration |
-| GET | /api/projects | Fetch all projects |
-| POST | /api/projects | Create a project |
-| PUT | /api/projects/:id | Update a project |
-| DELETE | /api/projects/:id | Delete a project |
-| GET | /api/tasks | Fetch all tasks |
-| POST | /api/tasks | Create a task |
-| PUT | /api/tasks/:id | Update a task |
-| DELETE | /api/tasks/:id | Delete a task |
-| GET | /api/team | Fetch team members |
-| GET | /api/activities | Fetch recent activities |
-
-These are planned interfaces and will be implemented during the development phase.
-
-## 10. Development Roadmap
-
-| Sprint | Planned Work |
-|---|---|
-| Sprint 13 | PRD, wireframes and architecture planning |
-| Sprint 14 | MVP development and basic UI |
-| Sprint 15 | CRUD operations and feature completion |
-| Sprint 16 | Advanced integration and UX improvements |
-| Sprint 17 | Testing, CI/CD and deployment |
-
-## 11. Future Enhancements
-
-The following features may be considered after completing the core application:
-
-- Advanced project analytics.
-- Automated task reminders.
-- AI-assisted task suggestions.
-- Enhanced team collaboration.
-
-These features are not part of the initial MVP scope.
-
-## 12. Project Scope
-
-The initial version of TaskMatrix will focus on project management, task management, team assignments, Kanban workflows and dashboard analytics.
-
-The development will follow a phased approach to maintain a realistic scope and avoid unnecessary complexity.
-
-## 13. Repository Structure
+## 9. Application Structure
 
 ```text
 prodesk-capstone-TaskMatrix/
 │
 ├── README.md
 ├── Prompts.md
-├── public/
-│   └── architecture/
-│       └── state-tree.png
+├── .gitignore
 │
-└── Application source code
-    (To be added in Sprint 14)
+├── architecture/
+│   └── state-tree.svg
+│
+├── designs/
+│   └── UI wireframes
+│
+└── taskmatrix-app/
+    ├── .env.example
+    ├── package.json
+    ├── next.config.mjs
+    │
+    └── src/
+        ├── app/
+        │   ├── auth/
+        │   │   └── signout/
+        │   │       └── route.js
+        │   ├── dashboard/
+        │   │   └── page.js
+        │   ├── login/
+        │   │   └── page.js
+        │   ├── register/
+        │   │   └── page.js
+        │   ├── layout.js
+        │   ├── page.js
+        │   └── globals.css
+        │
+        ├── providers/
+        │   ├── StoreProvider.js
+        │   └── UserSync.js
+        │
+        ├── store/
+        │   ├── store.js
+        │   └── userSlice.js
+        │
+        └── utils/
+            ├── supabase.js
+            └── supabase-server.js
 ```
 
-## 14. Project Objective
+## 10. Installation and Setup
 
-The objective of TaskMatrix is to develop a scalable, responsive and user-friendly project management platform that demonstrates modern frontend engineering practices, component-based architecture, global state management and professional UI/UX design.
+### Prerequisites
+- Node.js
+- npm
+- Git
+- Supabase account
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/Nisha-Sharma676/prodesk-capstone-TaskMatrix.git
+```
+
+### Step 2: Navigate to the application
+
+```bash
+cd prodesk-capstone-TaskMatrix/taskmatrix-app
+```
+
+### Step 3: Install dependencies
+
+```bash
+npm install
+```
+
+### Step 4: Configure environment variables
+
+Create a `.env.local` file inside `taskmatrix-app` and add:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
+
+Use your own Supabase project credentials. Never commit `.env.local` to GitHub.
+
+### Step 5: Start the development server
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+## 11. Development Roadmap
+
+| Sprint | Planned Work |
+|---|---|
+| Sprint 13 | PRD, wireframes and architecture planning |
+| Sprint 14 | MVP, authentication and dashboard foundation |
+| Sprint 15 | Project and task CRUD operations |
+| Sprint 16 | UX improvements and additional features |
+| Sprint 17 | Testing, CI/CD and deployment |
+
+## 12. Future Enhancements
+
+- Advanced project analytics.
+- Automated task reminders.
+- AI-assisted task suggestions.
+- Enhanced team collaboration.
+- Dark and light themes.
+
+These features are outside the current MVP implementation.
+
+## 13. Project Objective
+
+The objective of TaskMatrix is to build a scalable and user-friendly project management platform while demonstrating modern frontend engineering practices, authentication, component-based architecture, global state management and professional UI/UX design.
 
 ---
 
